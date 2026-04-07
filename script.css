@@ -1,0 +1,121 @@
+h1 {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid #ff6600;
+  border-radius: 12px;
+  color: #ff6600;
+  background-color: transparent;
+}
+h1 {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #333;
+  color: #fff;
+  position: relative;
+}
+h1::before, h1::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: #333;
+}
+h1::before { left: -20px; transform: skewX(-20deg); }
+h1::after { right: -20px; transform: skewX(20deg); }
+
+
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #075E54; /* verde tipo WhatsApp */
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-size: 18px;
+  z-index: 1000;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+body {
+  margin: 0;
+  padding-top: 70px; /* IMPORTANTE, para que no se tape el contenido debajo de la barra superior */
+}
+.producto{
+    transition: transform 0.3s;
+    transform: scale(1.05);
+}
+.whatsapp {
+    print-color-adjust: #07a147;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #22d865;
+  color: rgb(38, 179, 19);
+  font-size: 25px;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+header {
+  background: linear-gradient(90deg, #726f6f, #030303);
+  color: rgb(22, 17, 17);
+  padding: 40px;
+}
+button.finalizar-compra {
+  background-color: #2e302e;   /* color inicial del botón */
+  color: #161111;                 /* color del texto */
+  border: none;                /* sin borde */
+  padding: 12px 20px;          /* espacio interno */
+  font-size: 16px;             /* tamaño de letra */
+  font-weight: bold;           /* texto más marcado */
+  border-radius: 8px;          /* esquinas redondeadas */
+  cursor: pointer;             /* cambia el cursor al pasar */
+  transition: background-color 0.3s ease; /* animación suave */
+}
+
+button.finalizar-compra:hover {
+  background-color: #0f9e16;      /* color al pasar el mouse */
+  color: #1cb60f;              /* opcional: cambia el color del texto */
+}
+
+
+
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slides img {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+button.prev, button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+button.prev { left: 10px; }
+button.next { right: 10px; }

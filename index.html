@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tienda de Ropa</title>
+  <style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #f8f8f8;
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 30px;
+}
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #22d865;
+  color: white;
+  font-size: 25px;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+h2 {
+  margin-top: 30px;
+}
+
+.productos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.producto {
+  background: rgb(36, 34, 34);
+  margin: 15px;
+  padding: 15px;
+  border-radius: 15px;
+  width: 220px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.button1{
+  background-color: #1cce0c;
+  list-style: none;
+  padding: 0;
+}
+.producto img {
+  border-radius: 10px;
+  background-color: #e7e2e2;
+}
+
+button {
+  background: #111;
+  color: rgb(226, 220, 220);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+button:hover {
+  background: #0c0b0b;
+}
+</style>
+</head>
+<a href="https://wa.me/549115908462" target="_blank" class="whatsapp">
+  💬 
+</a>
+<body>
+    <header class="topbar">
+  <h1>NovaWear</h1>
+  <p>Streetwear que marca tu estilo</p> 
+    <p>¡Bienvenido a nuestra tienda de ropa! Explora nuestros productos y haz tu compra por WhatsApp.</p>
+    <p>🔥 Envíos a todo el país | 💳 Pago contra entrega</p>
+<h2>Productos</h2>
+
+
+
+<div class="producto">
+  <img src="https://img.ltwebstatic.com/v4/j/pi/2026/02/04/4f/17701934012303783c2ec912b98950ea22839a978f_thumbnail_420x.webp" width="100%">
+  <p>Remera Oversize</p>
+  <p>$5000</p>
+  <button onclick="agregar('Remera Oversize', 5000)">Agregar</button>
+</div>
+<div class="producto">
+ <img src="https://m.media-amazon.com/images/I/61hYjOKP5OL._AC_SX679_.jpg " width="100%">
+    <p>Buzo Hoodie</p>
+    <p>$9000</p>
+    <button onclick="agregar('Buzo Hoodie', 9000)">Agregar</button>
+</div>
+<div class="producto">
+    <img src="https://i.pinimg.com/736x/50/31/20/503120d68b41b415645fbd8ca727ea24.jpg"width="100%">
+   
+   <p>Gorra</p>
+    <p>$3000</p>
+    
+    <button onclick="agregar('Gorra', 3000)">Agregar</button>
+</div>
+
+<h2>Carrito</h2>
+<ul id="lista"></ul>
+<p>Total: $<span id="total">0</span></p>
+<button class="finalizar-compra" onclick="comprar()">Finalizar compra whatsapp</button>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function agregar(nombre, precio) {
+  carrito.push({ nombre, precio });
+  total += precio;
+  actualizar();
+}
+
+function actualizar() {
+  let lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  carrito.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = item.nombre + " - $" + item.precio;
+    lista.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+
+function comprar() {
+  let mensaje = "Hola, quiero comprar:\n";
+
+  carrito.forEach(item => {
+    mensaje += "- " + item.nombre + "\n";
+  });
+
+  mensaje += "Total: $" + total;
+
+  let url = "https://wa.me/5491159080462?text=" + encodeURIComponent(mensaje);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
